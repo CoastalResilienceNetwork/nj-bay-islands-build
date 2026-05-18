@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <meta charset="utf-8" />
@@ -10,7 +10,7 @@
 
     <link
       rel="stylesheet"
-      href="https://js.arcgis.com/4.16/esri/themes/light/main.css"
+      href="https://js.arcgis.com/4.34/esri/themes/light/main.css"
     />
     <link
       rel="stylesheet"
@@ -52,7 +52,21 @@
     ></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui-touch-punch/0.2.3/jquery.ui.touch-punch.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.0/Chart.min.js"></script>
-    <script src="https://js.arcgis.com/4.16/"></script>
+    <!-- <script src="https://js.arcgis.com/4.16/"></script> -->
+    <!-- Load the JavaScript Maps SDK core API -->
+    <script src="https://js.arcgis.com/4.34/"></script>
+
+    <!-- Load the JavaScript Maps SDK Map components or other component packages -->
+    <script
+      type="module"
+      src="https://js.arcgis.com/4.34/map-components/"
+    ></script>
+
+    <!-- Load Calcite Design System -->
+    <script
+      type="module"
+      src="https://js.arcgis.com/calcite-components/3.3.3/calcite.esm.js"
+    ></script>
   </head>
 
   <body>
@@ -315,7 +329,7 @@
           ></span>
         </div>
       </div>
-      <div id="map-div">
+      <!-- <div id="map-div">
         <div id="viewDiv">
           <div id="toolbarDiv" class="esri-component esri-widget">
             <button
@@ -335,9 +349,138 @@
             ></button>
           </div>
         </div>
+      </div> -->
+      <div id="map-div">
+        <arcgis-map
+          item-id="047e82179c1a4b5ca27f4b399e8ab46f"
+          popup-disabled="true"
+        >
+          <arcgis-scale-bar slot="bottom-left" unit="dual"></arcgis-scale-bar>
+          <arcgis-expand position="bottom-right" mode="floating">
+            <arcgis-legend legend-style="classic"></arcgis-legend>
+          </arcgis-expand>
+          <arcgis-zoom position="top-right"></arcgis-zoom>
+          <arcgis-placement slot="top-left">
+            <div id="toolbarDiv" class="esri-component esri-widget">
+              <button
+                id="distance"
+                class="esri-widget--button esri-interactive esri-icon-measure-line"
+                title="Distance Measurement Tool"
+              ></button>
+              <button
+                id="area"
+                class="esri-widget--button esri-interactive esri-icon-measure-area"
+                title="Area Measurement Tool"
+              ></button>
+              <button
+                id="clear"
+                class="esri-widget--button esri-interactive esri-icon-trash"
+                title="Clear Measurements"
+              ></button>
+            </div>
+          </arcgis-placement>
+          <arcgis-placement slot="top-left">
+            <div id="saveshare-wrap">
+              <div class="esri-expand__panel">
+                <div
+                  id="saveAndShare"
+                  title="Save and Share"
+                  role="button"
+                  tabindex="0"
+                  class="esri-widget--button"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="esri-collapse__icon esri-expand__icon--expanded esri-icon-share"
+                  ></span>
+                  <span class="esri-icon-font-fallback-text"
+                    >Save and Share</span
+                  >
+                </div>
+              </div>
+            </div>
+          </arcgis-placement>
+          <arcgis-expand position="top-right" mode="floating">
+            <arcgis-search></arcgis-search>
+          </arcgis-expand>
+          <arcgis-expand close-on-esc position="top-right" mode="floating">
+            <arcgis-basemap-gallery
+              position="top-right"
+              :source="source"
+            ></arcgis-basemap-gallery>
+          </arcgis-expand>
+        </arcgis-map>
       </div>
     </div>
-    <script>
+    <script type="module">
+      const mapElement = document.querySelector('arcgis-map');
+      let webMap;
+      let mapView;
+      mapElement.addEventListener('arcgisViewReadyChange', onReady);
+
+      // variables
+      let supportingLayers;
+      let islandsLayer;
+      let noaaCharts;
+      let erosion;
+
+      // esri requirements
+      let FeatureLayer;
+      let GraphicsLayer;
+      let MapImageLayer;
+      let source;
+
+      const allowedBasemapTitles = [
+        'Imagery Hybrid',
+        'Ocean Basemap',
+        'TNC Light with Hillshade',
+        'TNC Dark Gray Map',
+      ];
+      window.require(
+        [
+          'esri/portal/Portal',
+          'esri/widgets/BasemapGallery/support/PortalBasemapsSource',
+          'esri/layers/FeatureLayer',
+          'esri/layers/GraphicsLayer',
+          'esri/layers/MapImageLayer',
+        ],
+        (
+          Portal,
+          PortalBasemapsSource,
+          FeatureLayerModule,
+          GraphicsLayerModule,
+          MapImageLayerModule,
+        ) => {
+          const portal = new Portal();
+          source = new PortalBasemapsSource({
+            portal,
+            query: {
+              id: 'defa1b2287604d069c70af515331e30f',
+            },
+            filterFunction: (basemap) =>
+              allowedBasemapTitles.indexOf(basemap.portalItem.title) > -1,
+          });
+          const basemapGalleryElement = document.querySelector(
+            'arcgis-basemap-gallery',
+          );
+          if (basemapGalleryElement) {
+            basemapGalleryElement.source = source;
+          }
+
+          FeatureLayer = FeatureLayerModule;
+          GraphicsLayer = GraphicsLayerModule;
+          MapImageLayer = MapImageLayerModule;
+        },
+      );
+
+      function onReady(event) {
+        if (!mapElement.view) {
+          return;
+        }
+        mapView = mapElement.view;
+        webMap = mapView.map;
+      }
+
       // toggle map
       document.querySelector(`#map-toggle`).addEventListener('click', () => {
         document.querySelectorAll(`#map-toggle span`).forEach((span) => {

@@ -507,12 +507,9 @@ function getHistogram(RfieldName) {
 //be coppied into to the data object above. The data is currently hard coded.
 
 function getHistogramQuery(fieldName) {
-  require(['esri/tasks/support/Query', 'esri/layers/FeatureLayer'], function (
-    Query,
-    FeatureLayer
-  ) {
+  require(['esri/layers/FeatureLayer'], function (FeatureLayer) {
     let featureLayer = new FeatureLayer({
-      url: app.url + '/3',
+      url: 'https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/NST_NJ_Bay_Islands/FeatureServer/3',
     });
     let query = featureLayer.createQuery();
     query.where = '1=1';
@@ -523,8 +520,8 @@ function getHistogramQuery(fieldName) {
       for (let i = 0; i < response.features.length; i++) {
         vals.push(response.features[i].attributes[fieldName]);
       }
-      console.log(fieldName);
-      console.log(vals);
+      // console.log(fieldName);
+      // console.log(vals);
     });
   });
 }

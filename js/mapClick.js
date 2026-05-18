@@ -1,27 +1,39 @@
 function mapClick() {
-  require(['esri/tasks/QueryTask', 'esri/tasks/support/Query'], function (
-    QueryTask,
-    Query
-  ) {
+  require(['esri/layers/FeatureLayer'], function (FeatureLayer) {
+    var queryLayer = new FeatureLayer({
+      url: 'https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/NST_NJ_Bay_Islands/FeatureServer/3',
+    });
+
     app.view.on('click', function (event) {
-      app.view.popup.close();
-      // create query
-      var queryTask = new QueryTask({
-        url: app.url + '/3',
-      });
-      var query = new Query();
+      // app.view.popup.close();
+      var query = queryLayer.createQuery();
       query.returnGeometry = true;
       query.outFields = ['*'];
-      query.geometry = app.view.toMap(event);
-      queryTask.execute(query).then(function (response) {
-        app.resultsLayer.removeAll();
-        if (response.features[0]) {
-          app.obj.response = response;
-          createClickInfo(response);
-        } else {
-          closeSelectedIsland();
-        }
-      });
+      query.geometry = event.mapPoint;
+
+      queryLayer
+        .queryFeatures(query)
+        .then(function (response) {
+          app.resultsLayer.removeAll();
+          if (response.features[0]) {
+            app.obj.response = response;
+            createClickInfo(response);
+          } else {
+            closeSelectedIsland();
+          }
+        })
+        .catch(function (error) {
+          const name = error?.name || '';
+          const message = error?.message || '';
+          const isAbortError =
+            name === 'AbortError' ||
+            name === 'featurelayer-query' ||
+            /aborted|encountered error when downloading data/i.test(message);
+
+          if (!isAbortError) {
+            console.error('Island query failed:', error);
+          }
+        });
     });
   });
 }
@@ -40,16 +52,35 @@ function createClickInfo(response) {
     return graphic;
   });
   app.resultsLayer.addMany(features);
+  app.map.reorder(app.resultsLayer, app.map.layers.length - 1);
 
   // get attributes
   let a = response.features[0].attributes;
 
   // turn on one and three mile buffers with definition query
-  var oneMileBuff = app.supportingLayers.findSublayerById(1);
+  var oneMileBuff =
+    typeof app.ensureSupportingLayer === 'function'
+      ? app.ensureSupportingLayer(1)
+      : app.supportingLayers.findSublayerById(1);
   oneMileBuff.definitionExpression = 'Island_ID = ' + a.Island_ID;
+  oneMileBuff.renderer = {
+    type: 'simple',
+    symbol: {
+      type: 'simple-fill',
+      color: [66, 133, 255, 0],
+      outline: {
+        width: 1.5,
+        color: [0, 133, 255, 1],
+      },
+    },
+  };
   oneMileBuff.visible = true;
+  console.log(oneMileBuff);
 
-  var threeMileBuff = app.supportingLayers.findSublayerById(2);
+  var threeMileBuff =
+    typeof app.ensureSupportingLayer === 'function'
+      ? app.ensureSupportingLayer(2)
+      : app.supportingLayers.findSublayerById(2);
   threeMileBuff.definitionExpression = 'Island_ID = ' + a.Island_ID;
   threeMileBuff.visible = true;
 

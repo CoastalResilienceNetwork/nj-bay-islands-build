@@ -1,23 +1,45 @@
 // add save and share button
 if (showSaveAndShare) {
-  document.querySelector('#viewDiv').insertAdjacentHTML(
-    'beforeend',
-    `
-		<div id="saveshare-wrap">
-			<div class="esri-expand__panel">
-				<div id="saveAndShare" title="Save and Share" role="button" tabindex="0" class="esri-widget--button">
-					<span aria-hidden="true" class="esri-collapse__icon esri-expand__icon--expanded esri-icon-share"></span>
-					<span class="esri-icon-font-fallback-text">Save and Share</span>
-				</div>
-			</div>					
-		</div>
-	`
-  );
+  const mapElement = document.querySelector('arcgis-map');
+  const addSaveAndShareButton = () => {
+    const viewContainer = mapElement?.view?.container;
+    if (!viewContainer || document.getElementById('saveshare-wrap')) {
+      return;
+    }
+    //   viewContainer.insertAdjacentHTML(
+    //     'beforeend',
+    //     `
+    // 	<div id="saveshare-wrap">
+    // 		<div class="esri-expand__panel">
+    // 			<div id="saveAndShare" title="Save and Share" role="button" tabindex="0" class="esri-widget--button">
+    // 				<span aria-hidden="true" class="esri-collapse__icon esri-expand__icon--expanded esri-icon-share"></span>
+    // 				<span class="esri-icon-font-fallback-text">Save and Share</span>
+    // 			</div>
+    // 		</div>
+    // 	</div>
+    // `,
+    //   );
+
+    const saveAndShareButton = document.getElementById('saveAndShare');
+    if (saveAndShareButton) {
+      saveAndShareButton.addEventListener('click', () => {
+        createURL();
+      });
+    }
+  };
+
+  if (mapElement?.view) {
+    addSaveAndShareButton();
+  } else {
+    mapElement?.addEventListener(
+      'arcgisViewReadyChange',
+      addSaveAndShareButton,
+      {
+        once: true,
+      },
+    );
+  }
 }
-// save and share click
-document.querySelector(`#saveAndShare`).addEventListener('click', () => {
-  createURL();
-});
 function createURL() {
   $(`.dlssre`).prop('disabled', true);
 
@@ -155,7 +177,7 @@ function updateObject() {
     { title: 'streets', id: 'streets-vector' },
   ];
   var currentBasemap = basemaps.find(
-    ({ title }) => title === app.map.basemap.title
+    ({ title }) => title === app.map.basemap.title,
   );
   app.obj.basemap = currentBasemap.id;
   // trigger build from state

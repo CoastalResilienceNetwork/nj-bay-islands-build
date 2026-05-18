@@ -1,7 +1,7 @@
 #overmap-wrap {
   position: absolute;
-  left: 10px;
-  top: 90px;
+  left: 16px;
+  top: 100px;
   display: flex;
 }
 #overmap-toggle {
@@ -76,12 +76,9 @@
     rgba(16, 22, 26, 0.27);
 }
 .layer-viewer-wrap .form-component input[type='checkbox']:checked ~ .check {
-  background: linear-gradient(
-        180deg,
-        hsla(0, 0%, 100%, 0.1),
-        hsla(0, 0%, 100%, 0)
-      )
-      0 no-repeat,
+  background:
+    linear-gradient(180deg, hsla(0, 0%, 100%, 0.1), hsla(0, 0%, 100%, 0)) 0
+      no-repeat,
     50% no-repeat #9b9b9b;
   border-color: rgba(16, 22, 26, 0.6) rgba(16, 22, 26, 0.6)
     rgba(16, 22, 26, 0.7);

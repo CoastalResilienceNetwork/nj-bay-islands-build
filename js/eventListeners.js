@@ -171,7 +171,7 @@ function eventListeners() {
           if (v.checked == true) {
             $(v).trigger('click');
           }
-        }
+        },
       );
     }
     if (c.target.checked == false) {
@@ -190,7 +190,7 @@ function eventListeners() {
           .find('input'),
         function (i, v) {
           $(v).attr('disabled', true);
-        }
+        },
       );
     }
     cbChecker();
@@ -210,7 +210,7 @@ function eventListeners() {
             $(v).trigger('click');
             $(v).trigger('click');
           }
-        }
+        },
       );
     } else {
       let ben = $(`#${c.target.id}`)
@@ -230,7 +230,7 @@ function eventListeners() {
           .find('input'),
         function (i, v) {
           $(v).attr('disabled', true);
-        }
+        },
       );
     }
   });
@@ -355,7 +355,7 @@ function eventListeners() {
       document.querySelectorAll('.app-intro-text span').forEach((span) => {
         span.style.display = span.style.display == 'none' ? 'inline' : 'none';
       });
-    })
+    }),
   );
 
   // close selected island div
@@ -426,10 +426,9 @@ function sliderChange(e, ui) {
       v1 = v1 / app.sliderObj[ben].div;
     }
     if (v1 == app.sliderObj[ben].max && app.sliderObj[ben].gtmax) {
-      app[ben] = '(' + field + ' >= ' + v0 + ')';
+      app[ben] = field + ' >= ' + v0;
     } else {
-      app[ben] =
-        '(' + field + ' >= ' + v0 + ' AND ' + field + ' <= ' + v1 + ')';
+      app[ben] = field + ' >= ' + v0 + ' AND ' + field + ' <= ' + v1;
     }
     layerDefs();
   }
@@ -449,10 +448,9 @@ function sliderChange(e, ui) {
           v1 = v1 / app.sliderObj[ben].div;
         }
         if (v1 == app.sliderObj[ben].max && app.sliderObj[ben].gtmax) {
-          app[ben] = '(' + field + ' >= ' + v0 + ')';
+          app[ben] = field + ' >= ' + v0;
         } else {
-          app[ben] =
-            '(' + field + ' >= ' + v0 + ' AND ' + field + ' <= ' + v1 + ')';
+          app[ben] = field + ' >= ' + v0 + ' AND ' + field + ' <= ' + v1;
         }
       } else {
         app[ben] = '';
@@ -541,29 +539,58 @@ function layerDefs() {
     exp = '';
     app.obj.exp.unshift(app.obj.ffDef);
     $.each(app.obj.exp, function (i, v) {
+      // console.log(v.replace('( ', '').replace(' )', ''));
+      // console.log(exp);
       if (v.length > 0) {
         if (exp.length == 0) {
           exp = v;
         } else {
           exp = exp + ' AND ' + v;
         }
+
+        console.log(exp.replace('( ', '').replace(' )', ''));
       }
     });
   }
   //set definition expression
-  app.definitionExpression = exp;
-  var layer = app.islandsLayer.findSublayerById(parseInt(app.obj.hucLayer));
-  layer.definitionExpression = exp;
+  app.definitionExpression = exp.replace('( ', '').replace(' )', '');
+  var layerId = parseInt(app.obj.hucLayer);
+  var layer = null;
+  if (layerId === 3) {
+    layer = app.islandsLayer;
+  } else if (typeof app.ensureSupportingLayer === 'function') {
+    layer = app.ensureSupportingLayer(layerId);
+  }
+  if (layer) {
+    console.log(layer);
+    layer.definitionExpression = exp.replace('( ', '').replace(' )', '');
+  }
+  console.log(exp);
+  console.log(layer.title);
 }
 
 function closeSelectedIsland() {
   document.querySelector('#selected-island').innerHTML = '';
   document.querySelector('#selected-island-wrap').style.display = 'none';
-  var oneMileBuff = app.supportingLayers.findSublayerById(1);
-  oneMileBuff.visible = false;
-  var threeMileBuff = app.supportingLayers.findSublayerById(2);
-  threeMileBuff.visible = false;
-  app.resultsLayer.removeAll();
+  if (app.supportingLayers) {
+    var oneMileBuff =
+      typeof app.ensureSupportingLayer === 'function'
+        ? app.ensureSupportingLayer(1)
+        : app.supportingLayers.findSublayerById(1);
+    if (oneMileBuff) {
+      oneMileBuff.visible = false;
+    }
+    var threeMileBuff =
+      typeof app.ensureSupportingLayer === 'function'
+        ? app.ensureSupportingLayer(2)
+        : app.supportingLayers.findSublayerById(2);
+    if (threeMileBuff) {
+      threeMileBuff.visible = false;
+    }
+  }
+  if (app.resultsLayer) {
+    app.resultsLayer.removeAll();
+  }
   app.obj.response = 'none';
 }
 

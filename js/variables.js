@@ -20,7 +20,7 @@ if (search) {
 
 // map service URL
 app.url =
-  'https://services2.coastalresilience.org/arcgis/rest/services/New_Jersey/NJ_Bay_Islands/MapServer';
+  'https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/NST_NJ_Bay_Islands/FeatureServer';
 
 // Layer Viewer Variables
 const layerViewer = {
@@ -34,7 +34,7 @@ const layerViewer = {
   // boolean for expand or collapse - only used in overmap
   expand: true,
   // layer ids to skip in layer viewer
-  skipLayers: [1, 2, 3, 8],
+  skipLayers: [1, 2, 3],
   // layer viewer title
   title: 'Supporting Layers',
 };

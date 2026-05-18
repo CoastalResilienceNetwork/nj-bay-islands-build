@@ -1,180 +1,213 @@
-html, body, #viewDiv {
-   padding: 0;
-   margin: 0;
-   height: 100%;
-   width: 100%;
-   outline: none !important;
+html,
+body,
+#viewDiv {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  outline: none !important;
 }
-body{
-   font-size: 13px;
-   line-height: 1.5;
-   color: #5d6165;
-   font-family: colfax, -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, Arial, sans-serif;
-   font-weight: 500;
-   -webkit-font-smoothing: antialiased;
+body {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5d6165;
+  font-family:
+    colfax,
+    -apple-system,
+    BlinkMacSystemFont,
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    Fira Sans,
+    Droid Sans,
+    Helvetica Neue,
+    Arial,
+    sans-serif;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
 }
 #header {
-   display: flex;
-   align-items: center;
-   justify-content: space-between;
-   padding: 0 16px;
-   height:55px;
-   /*Freshwater Network*/
-   /*background-color: #457545;*/
-   /*Coastal Resilience*/
-   /*background-color: #2F6384;*/
-   background-color: #444d55;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 55px;
+  /*Freshwater Network*/
+  /*background-color: #457545;*/
+  /*Coastal Resilience*/
+  /*background-color: #2F6384;*/
+  background-color: #444d55;
 }
-#flex-container{
-   display:flex;
-   flex-direction: row;
-   height: calc(100vh - 55px);
-   width: 100vw;
+#flex-container {
+  display: flex;
+  flex-direction: row;
+  height: calc(100vh - 55px);
+  width: 100vw;
 }
 #side-nav {
-   display: block;
-   position: relative;
-   z-index: 3;
-   width: 430px;
-   height: 100%;
-   transition: width 0.75s, height 0.75s;
+  display: block;
+  position: relative;
+  z-index: 3;
+  width: 435px;
+  height: 100%;
+  transition:
+    width 0.75s,
+    height 0.75s;
 }
-#side-nav.hide-side-nav-width{
-   width: 0px;
+#side-nav.hide-side-nav-width {
+  width: 0px;
 }
-#side-nav.hide-side-nav-height{
-   height: 0px;
+#side-nav.hide-side-nav-height {
+  height: 0px;
 }
-#toolbarDiv{
-   position: absolute;
-   left: 10px;
-   top: 10px;
-   display: flex;
-   box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+#toolbarDiv {
+  /* position: absolute; */
+  /* left: 10px; */
+  /* top: 10px; */
+  display: flex;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
 }
-#toolbarDiv button{
-   border: unset;
+#toolbarDiv button {
+  border: unset;
 }
-.esri-measurement{
-   margin: -5px 0 0 100px;
+.esri-measurement {
+  margin: -5px 0 0 100px;
 }
-#area{
-   border-right: solid 1px rgba(110,110,110,0.3) !important;
-   border-left: solid 1px rgba(110,110,110,0.3) !important;
+#area {
+  border-right: solid 1px rgba(110, 110, 110, 0.3) !important;
+  border-left: solid 1px rgba(110, 110, 110, 0.3) !important;
 }
-#map-toggle{
-   width: 20px;
-   background: #6b6b6b;
-   font-size: 14px;
-   color:#ccc;
-   text-align: center;
-   box-shadow: 7px 0px 8px -2px rgba(51, 51, 51, 0.42);
-   z-index: 2;
-   writing-mode: vertical-rl;
-   text-orientation: upright;
-   padding-top: 10px;
-   cursor: pointer;
+#map-toggle {
+  width: 20px;
+  background: #6b6b6b;
+  font-size: 14px;
+  color: #ccc;
+  text-align: center;
+  box-shadow: 7px 0px 8px -2px rgba(51, 51, 51, 0.42);
+  z-index: 2;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  padding-top: 10px;
+  cursor: pointer;
 }
-#map-toggle:hover{
-   color: #ffffff;
+#map-toggle:hover {
+  color: #ffffff;
 }
-.portrait-toggle{
-   display: none;
+.portrait-toggle {
+  display: none;
 }
-.landscape-toggle{
-   display: block;
+.landscape-toggle {
+  display: block;
 }
 #map-div {
-   flex:1;
-   min-height: 40vh;
-   width:100%;
-   position: relative;
-   border-bottom: #999 solid 1pt;
+  flex: 1;
+  min-height: 40vh;
+  width: 100%;
+  position: relative;
+  border-bottom: #999 solid 1pt;
+}
+#map-div arcgis-map {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 #map-div:hover {
-   cursor: pointer;
+  cursor: pointer;
 }
 .esri-view .esri-view-surface--inset-outline:focus::after {
-   outline: none !important;
+  outline: none !important;
 }
 .esri-view .esri-view-surface--touch-none {
-   outline: none;
+  outline: none;
 }
 .esri-expand__container:focus {
-   outline: #457545 solid 1px !important;
+  outline: #457545 solid 1px !important;
 }
-.esri-expand__panel .esri-widget--button:focus{
-   outline: #457545 solid 1px !important;
+.esri-expand__panel .esri-widget--button:focus {
+  outline: #457545 solid 1px !important;
 }
 
-.esri-search__input:focus{
-   outline: #457545 solid 1px;
+.esri-search__input:focus {
+  outline: #457545 solid 1px;
 }
-.appTitle{
-   font-size: 18px;
-   font-weight: 900;
-   color: #fff;
-   text-align: left;
+.appTitle {
+  font-size: 18px;
+  font-weight: 900;
+  color: #fff;
+  text-align: left;
 }
-#contentPane{
-   position: relative;
-   height: calc(100% - 2px);
-   overflow-y: auto;
-   display: block;
-   width: 100%;
+#contentPane {
+  position: relative;
+  height: calc(100% - 2px);
+  overflow-y: auto;
+  display: block;
+  width: 100%;
 }
-.content-wrap{
-   padding: 10px;
+.content-wrap {
+  padding: 10px;
 }
-section:not(:first-child){
-   margin-top: 10px;
-   border-top: 1px solid #ccc;
-   padding-bottom: 10px;
+section:not(:first-child) {
+  margin-top: 10px;
+  border-top: 1px solid #ccc;
+  padding-bottom: 10px;
 }
 #toggle-plugin-container {
-   position: absolute;
-   top: 15px;
-   right: -25px;
-   z-index: 2;
-   padding: 5px 9px 5px 7px;
-   background-color: #FFF;
-   cursor: pointer;
-   border-radius: 0 3px 3px 0;
-   box-shadow: 3px 3px 15px 0px rgba(51, 51, 51, 0.3);
+  position: absolute;
+  top: 15px;
+  right: -25px;
+  z-index: 2;
+  padding: 5px 9px 5px 7px;
+  background-color: #fff;
+  cursor: pointer;
+  border-radius: 0 3px 3px 0;
+  box-shadow: 3px 3px 15px 0px rgba(51, 51, 51, 0.3);
 }
-.tpc-wrap i{
-   font-size: 13px;
+.tpc-wrap i {
+  font-size: 13px;
 }
-.hide{
-   display: none;
+.hide {
+  display: none;
 }
-.esri-popup__footer{
-   display: none;
+.esri-popup__footer {
+  display: none;
 }
-.esri-popup--is-docked{
-   margin: 15px 15px 30px 35px;
+.esri-popup--is-docked {
+  margin: 15px 15px 30px 35px;
 }
-.esri-popup__content{
-   line-height: 1.5;
+.esri-popup__content {
+  line-height: 1.5;
 }
 .esri-view-width-xsmall .esri-expand--auto .esri-expand__mask--expanded {
-   display: none;
+  display: none;
 }
-.esri-view-width-medium .esri-popup__main-container{
-   width: 350px;
+.esri-view-width-medium .esri-popup__main-container {
+  width: 350px;
 }
 .ui-slider-horizontal {
-    height: 10px;
+  height: 10px;
 }
-.ui-corner-all, .ui-corner-bottom, .ui-corner-right, .ui-corner-br {
-   border-bottom-right-radius: 0px; 
+.ui-corner-all,
+.ui-corner-bottom,
+.ui-corner-right,
+.ui-corner-br {
+  border-bottom-right-radius: 0px;
 }
-.ui-corner-all, .ui-corner-bottom, .ui-corner-left, .ui-corner-bl {
-     border-bottom-left-radius: 0px; 
+.ui-corner-all,
+.ui-corner-bottom,
+.ui-corner-left,
+.ui-corner-bl {
+  border-bottom-left-radius: 0px;
 }
-.ui-corner-all, .ui-corner-top, .ui-corner-right, .ui-corner-tr {
-     border-top-right-radius: 0px; 
+.ui-corner-all,
+.ui-corner-top,
+.ui-corner-right,
+.ui-corner-tr {
+  border-top-right-radius: 0px;
 }
-.ui-corner-all, .ui-corner-top, .ui-corner-left, .ui-corner-tl {
-     border-top-left-radius: 0px; 
+.ui-corner-all,
+.ui-corner-top,
+.ui-corner-left,
+.ui-corner-tl {
+  border-top-left-radius: 0px;
 }
